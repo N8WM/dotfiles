@@ -31,7 +31,7 @@
   {
     "key": "f",
     "app": "Finder",
-    "cmd": "osascript -e 'tell application \"Finder\" to activate' -e 'tell application \"Finder\" to make new Finder window'"
+    "cmd": "osascript -e 'tell application \"Finder\"\n    make new Finder window to (path to downloads folder)\n    activate\nend tell'"
   },
   {
     "key": "p",
