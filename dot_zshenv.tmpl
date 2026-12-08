@@ -32,8 +32,3 @@ fi
 if [[ -f "$HOME/.cargo/env" ]]; then
   source "$HOME/.cargo/env"
 fi
-
-# Inject defaults
-if [[ -r "/etc/zshrc_${TERM_PROGRAM}" ]]; then
-  source "/etc/zshrc_${TERM_PROGRAM}"
-fi

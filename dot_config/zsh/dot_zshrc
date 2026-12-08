@@ -8,7 +8,7 @@ done
 
 # One compinit globally
 autoload -Uz compinit
-compinit -C
+compinit
 
 # The next line updates PATH for the Google Cloud SDK.
 if [ -f '/opt/google-cloud-sdk/path.zsh.inc' ]; then . '/opt/google-cloud-sdk/path.zsh.inc'; fi
@@ -19,3 +19,7 @@ if [ -f '/opt/google-cloud-sdk/completion.zsh.inc' ]; then . '/opt/google-cloud-
 # Drop duplicate PATH entries added above (typeset -U in .zshenv only
 # dedupes array assignments, not `export PATH=...`)
 path=($path)
+
+# zsh-syntax-highlighting must load last, after compinit and every widget
+# ($_shpath is set in conf.d/60-tools.zsh)
+[[ -f "$_shpath" ]] && source "$_shpath"

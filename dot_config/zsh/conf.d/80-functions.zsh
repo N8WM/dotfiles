@@ -78,15 +78,16 @@ function dot_apply() {
 
 # Update chezmoi-managed dotfiles from local
 function dot_sync() {
-  dir="$HOME/.local/share/chezmoi"
   chezmoi managed | chezmoi re-add && chezmoi apply
 }
 
 # Push chezmoi-managed dotfiles to remote
 function dot_push() {
-  set -euo pipefail
-  msg="${1:-"update"}"
-  dir="$HOME/.local/share/chezmoi"
+  # Stop at the first failing command, but only inside this function
+  # (`set -e` here would stay on in the shell and close it on the next error)
+  setopt local_options err_return pipe_fail
+  local msg="${1:-"update"}"
+  local dir="$HOME/.local/share/chezmoi"
 
   if [ -z "$(git -C $dir status --porcelain)" ]; then
     echo "No changes to commit"

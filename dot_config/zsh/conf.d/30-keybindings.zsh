@@ -17,7 +17,7 @@ for _zkbd in "${_candidates[@]}"; do
   fi
 done
 
-if [[ "$_fallback" ]]; then
+if (( _fallback )); then
   # Terminfo fallback
   key[Home]="${terminfo[khome]}"
   key[End]="${terminfo[kend]}"

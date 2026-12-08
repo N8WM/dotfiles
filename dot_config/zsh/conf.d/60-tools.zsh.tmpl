@@ -1,6 +1,6 @@
 {{ if eq .chezmoi.os "darwin" }}
 
-_toolprefix="$(brew --prefix 2>/dev/null)"
+_toolprefix="$HOMEBREW_PREFIX"  # set by `brew shellenv` in .zshenv
 _ajpath="$_toolprefix/etc/profile.d/autojump.sh"
 _aspath="$_toolprefix/share/zsh-autosuggestions/zsh-autosuggestions.zsh"
 _shpath="$_toolprefix/share/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
@@ -33,8 +33,7 @@ _fzfkbpath="$_toolprefix/opt/fzf/shell/key-bindings.zsh"
 # zsh-autosuggestions
 [[ -f "$_aspath" ]] && source "$_aspath"
 
-# zsh-syntax-highlighting
-[[ -f "$_shpath" ]] && source "$_shpath"
+# zsh-syntax-highlighting is sourced at the end of .zshrc (it must load last)
 
 # pyenv init (root is in .zshenv)
 if command -v pyenv >/dev/null 2>&1; then
