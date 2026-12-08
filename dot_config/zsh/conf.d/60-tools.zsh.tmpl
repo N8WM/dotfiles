@@ -36,13 +36,12 @@ _fzfkbpath="$_toolprefix/opt/fzf/shell/key-bindings.zsh"
 # zsh-syntax-highlighting
 [[ -f "$_shpath" ]] && source "$_shpath"
 
-# pyenv init (root is in .zprofile)
+# pyenv init (root is in .zshenv)
 if command -v pyenv >/dev/null 2>&1; then
-{{ if eq .chezmoi.os "darwin" }}
   eval "$(pyenv init - zsh)"
-{{ else if eq .chezmoi.os "linux" }}
-  eval "$(pyenv virtualenv-init - zsh)"
-{{ end }}
+  if pyenv commands | grep -qx virtualenv-init; then
+    eval "$(pyenv virtualenv-init - zsh)"
+  fi
 fi
 
 # fzf — prefer its provided script

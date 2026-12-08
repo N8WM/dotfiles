@@ -6,9 +6,6 @@ for f in "$ZDOTDIR"/conf.d/*.zsh(.N); do
   source "$f"
 done
 
-# Ensure Homebrew bin is in PATH
-export PATH="/opt/homebrew/bin:$PATH"
-
 # One compinit globally
 autoload -Uz compinit
 compinit -C
@@ -18,3 +15,7 @@ if [ -f '/opt/google-cloud-sdk/path.zsh.inc' ]; then . '/opt/google-cloud-sdk/pa
 
 # The next line enables shell command completion for gcloud.
 if [ -f '/opt/google-cloud-sdk/completion.zsh.inc' ]; then . '/opt/google-cloud-sdk/completion.zsh.inc'; fi
+
+# Drop duplicate PATH entries added above (typeset -U in .zshenv only
+# dedupes array assignments, not `export PATH=...`)
+path=($path)

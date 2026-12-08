@@ -1,0 +1,3 @@
+# Login shells: /etc/zprofile's path_helper moves system dirs ahead of ours,
+# so re-run our env setup to restore PATH order.
+source "$HOME/.zshenv"
