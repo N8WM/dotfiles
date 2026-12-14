@@ -11,5 +11,8 @@ done
 
 yabai -m rule --apply
 
+# rule --apply floated every window of the single-managed apps; tile one of each again
+single_manage_sync
+
 # bsp or float (default: float)
 yabai -m config layout bsp
