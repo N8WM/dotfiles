@@ -13,6 +13,7 @@ LICENSE*
 {{- if ne .chezmoi.os "darwin" }}
 .config/yabai/
 .config/skhd/
+.config/nvim/scripts/
 {{- end }}
 
 {{- if eq .chezmoi.os "windows" }}

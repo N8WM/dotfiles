@@ -4,6 +4,7 @@ return {
     opts = {
       inlay_hints = { enabled = false },
       servers = {
+        gdscript = {},
         eslint = {
           settings = {
             rulesCustomizations = {
