@@ -52,5 +52,10 @@
   {
     "key": "t",
     "app": "ChatGPT"
+  },
+  {
+    "key": "y",
+    "app": "Raycast",
+    "cmd": "open /Applications/Raycast.app"
   }
 ]
